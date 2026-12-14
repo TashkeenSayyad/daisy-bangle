@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daisy Bangle — Goldsmith Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, festive, precise — a jeweller presenting one piece
+   IDEA: the velvet presentation box with the maker's spec card beside it
+   PICTURE: the live 3D bangle on deep maroon velvet, turnable
+   COLOUR and TYPE: bridal maroon + 22k gold + ivory; Cormorant Garamond titles, Jost text, Nastaliq for Urdu
+   LAYOUT: title, big viewer, renders, spec + files, engraving, goldsmith note */
+:root{color-scheme:light dark;--bg:light-dark(#f8f1e7,#1a0a0e);--ink:light-dark(#2a1216,#f3e7d6);--soft:light-dark(#6d4a4f,#c9b3a6);--line:light-dark(#e3d2bd,#3c1d24);--card:light-dark(#fffaf2,#24100f);--gold:#c99a3b;--velvet:#4a0f1c;--velvet2:#2a0710}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px);margin-top:.2em}
+.lede{font-size:17px;color:var(--soft);max-width:62ch;margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch;margin-top:22px}
+.stage{position:relative;min-height:520px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,var(--velvet),var(--velvet2));box-shadow:inset 0 0 0 1px #6b2a35,0 18px 40px -20px #2a0710}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.views{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.views button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #9b6a3a;background:#2a0710cc;color:#f3e2c4;font:500 15px Jost,sans-serif;cursor:pointer}
+.views button:hover,.views button[aria-pressed=true]{background:var(--gold);color:#2a0710;border-color:var(--gold)}
+.views button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hint{position:absolute;top:12px;left:0;right:0;text-align:center;color:#e6cfa8;font-size:13px;opacity:.85}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#e6cfa8}
+.facts{display:grid;gap:14px;align-content:start}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fact b{display:block;font-family:"Cormorant Garamond",serif;font-size:32px;line-height:1.1;color:var(--ink)}
+.fact span{color:var(--soft);font-size:14px}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.story p{margin:.2em 0 0;color:var(--soft)}
+.story h3{font:600 22px "Cormorant Garamond",serif;margin:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--soft);font-size:14px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:500;border-bottom:0;border-top:2px solid var(--gold)}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.urdu{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;text-align:right;font-size:18px;line-height:2.3;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:0}
+.copy{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer;margin-top:10px}
+.copy:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+ol{padding-left:1.2em;margin:.4em 0}li{margin:.25em 0}
+@media(max-width:860px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.story{grid-template-columns:minmax(0,1fr)}.stage{min-height:440px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.facts{grid-template-columns:minmax(0,1fr)}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.gallery figure{margin:0}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}.gallery figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<section class="band"><div class="wrap">
+<h1>Daisy bangle — design brief for the goldsmith</h1>
+<p class="lede">A hinged, two-tone bangle: a 21k yellow-gold band with a white-gold daisy on one end and a plain polished tip on the other, across an open gap. Turn the 3D model to see every detail; the STL files listed below are the exact model.</p>
+<div class="hero">
+  <div class="stage" id="stage">
+    <div class="loading" id="loading">Loading the model…</div>
+    <div class="hint">Drag to rotate · pinch or scroll to zoom</div>
+    <div class="views" role="group" aria-label="Camera views">
+      <button id="v-front" aria-pressed="true">Whole bangle</button>
+      <button id="v-angle">Daisy &amp; stem</button>
+      <button id="v-side">Plain end</button>
+      <button id="v-top">Inside</button>
+      <button id="v-spin">Spin</button>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>52 × 42 mm</b><span>Inside oval, for a slim wrist (≈ 13.5–14.5 cm). Final size to be confirmed before casting</span></div>
+    <div class="fact"><b>≈ 21.4 g · 1.8 tola</b><span>Band ≈ 19.1 g 21k (scooped hollow inside), daisy ≈ 1.7 g 18k white gold, centre ≈ 0.6 g 21k</span></div>
+    <div class="fact"><b>8 green moissanites</b><span>0.8–1.0 mm, in 4 pairs along the engraved stem. No other stones</span></div>
+    <div class="fact"><b>Spring hinge</b><span>Hidden hinge on the daisy side; the gap between the daisy and the plain tip (≈ 25 mm) stays open</span></div>
+  </div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Renders</h2>
+<div class="gallery">
+<figure><img src="img/Daisy_bangle_1_whole.jpg" alt="Whole bangle"><figcaption>Whole bangle</figcaption></figure>
+<figure><img src="img/Daisy_bangle_2_daisy.jpg" alt="White-gold daisy with granulated yellow-gold centre"><figcaption>Daisy: white-gold petals, granulated yellow-gold centre</figcaption></figure>
+<figure><img src="img/Daisy_bangle_3_stem_leaves.jpg" alt="Engraved stem with green leaf stones"><figcaption>Bright-cut engraved stem with green leaf stones</figcaption></figure>
+<figure><img src="img/Daisy_bangle_4_plain_end.jpg" alt="Plain polished end"><figcaption>Other end: plain polished gold, no stones</figcaption></figure>
+<figure><img src="img/Daisy_bangle_5_engraving.jpg" alt="Inside engraving"><figcaption>Inside engraving at the back</figcaption></figure>
+</div>
+
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>Specification</h2>
+<table class="stack"><thead><tr><th>Part</th><th>Detail</th></tr></thead><tbody id="spec"></tbody></table>
+</div>
+<div>
+<h2>Files</h2>
+<table class="stack"><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody id="files"></tbody></table>
+<h2 style="margin-top:1.2em">Please</h2>
+<ol>
+<li>Confirm the wrist size with us before printing; the model can be rescaled.</li>
+<li>Send a photo of the resin print before casting.</li>
+<li>Fit a firm spring in the hinge; the bangle must stay closed on its own.</li>
+<li>Recut the engraved stem by hand after polishing, slightly deeper than usual (21k is soft), so it stays crisp.</li>
+<li>Laser-engrave the inside text after polishing.</li>
+<li>Rhodium-plate the white-gold daisy only; keep the yellow-gold centre and band unplated.</li>
+<li>Stones: green moissanite, not cubic zirconia or American diamond (AD). Please confirm early that you can get all 8.</li>
+<li>Needed by about 20 December.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>Inside engraving (exact text)</h2>
+<p style="font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.4;margin:.2em 0">T ∞ A<br><i>By Allah’s grace, you’re forever mine</i></p>
+<p class="note">Line 1 in serif capitals, ≈ 1.6 mm high. Line 2 ≈ 1.0 mm cap height, ≈ 23 mm long, centred under line 1, inside the band at the back (opposite the gap).</p>
+</div>
+<div>
+<h2>Note for the jeweller</h2>
+<p class="urdu" id="urdu">السلام علیکم۔ ۲۱ قیراط سونے کا ایک کڑا بنوانا ہے جس میں اسپرنگ والا چھپا ہوا قبضہ (hinge) ہو۔ ڈیزائن کی STL فائلیں اور تصویریں ساتھ ہیں۔ اندر کا سائز ۵۲ × ۴۲ ملی میٹر، کلائی کا ناپ کاسٹنگ سے پہلے پکا کریں گے۔ ایک سرے پر وائٹ گولڈ کا گل داؤدی کا پھول (آٹھ پتیاں، سادہ پالش)، بیچ میں پیلے سونے کا دانے دار گول حصہ، کوئی نگ نہیں۔ پھول کے نیچے سے کڑے پر کندہ کی ہوئی ڈنڈی جس پر آٹھ ہرے موئسنائٹ پتیوں کی طرح لگے ہوں۔ دوسرا سرا سادہ چکنا سونا، کوئی نگ نہیں۔ کل وزن تقریباً 1.8 تولہ۔ اندر پیچھے کی طرف لیزر سے کندہ کرنا ہے: T ∞ A اور نیچے By Allah’s grace, you’re forever mine۔ پھول پر صرف رہوڈیم کریں۔ کاسٹنگ سے پہلے پرنٹ کی تصویر بھیج دیں۔ ۲۰ دسمبر تک چاہیے۔ شکریہ۔</p>
+<button class="copy" id="copyUrdu">Copy note</button> <span id="copied" class="note" aria-live="polite"></span>
+</div>
+</div></section>
+
+<script>
+{
+const spec=[
+ ["Band","21k yellow gold, mirror polish. Open oval, inside 52 × 42 mm, domed outside, flat inside. 5.9 × 3.6 mm at the daisy end, 4.6 × 3.0 mm through the body, ≈ 4.3 × 2.6 mm at the plain end, rounded tips"],
+ ["Inside","Scooped channels open to the wrist (0.5 mm walls); solid under the stones, around the hinge and across the engraving panel at the back"],
+ ["Opening","≈ 25 mm gap at the top of the wrist between the daisy and the plain tip; it stays open (it is part of the design)"],
+ ["Hinge","Hidden spring hinge on the daisy side, between the stem and the engraving panel. Only a fine seam should show on the outside"],
+ ["Daisy","18k white gold, rhodium-plated, ≈ 13 mm across, 8 smooth domed petals, no stones. Sits on top of the band on a short hidden yellow-gold post (must not cut into the band)"],
+ ["Daisy centre","Separate part in 21k yellow gold: ≈ 5.5 mm domed disc covered in fine granules, set into the middle of the white-gold daisy"],
+ ["Stem","Bright-cut engraved groove starting under the daisy and curving along the band, tapering from ≈ 1.0 mm to ≈ 0.35 mm wide, with a short branch to each leaf"],
+ ["Leaves","8 green moissanites, 0.8–1.0 mm, in 4 pairs alternating left and right of the stem, 4 claws each"],
+ ["Other end","Plain polished 21k gold, rounded tip, no stones"],
+ ["Total weight","About 21.4 g (≈ 1.8 tola): band 19.1 g, daisy 1.7 g, centre 0.6 g"],
+ ["Engraving","Inside, at the back: “T ∞ A” over “By Allah’s grace, you’re forever mine” (laser, after polishing)"]];
+const files=[
+ ["band_21k_yellow_hinged_engraved.stl","Band in 21k yellow gold, with stone seats, stem engraving, hinge seam and inside engraving"],
+ ["daisy_white_gold.stl","Daisy petals, 18k white gold"],
+ ["daisy_centre_yellow_gold.stl","Granulated daisy centre, 21k yellow gold"],
+ ["green_leaf_stones.stl","Positions and sizes of the 8 green leaf stones (reference)"]];
+document.getElementById('files').innerHTML=files.map(r=>`<tr><td><a href="stl/${r[0]}" download><code>${r[0]}</code></a></td><td>${r[1]}</td></tr>`).join('');
+
+document.getElementById('spec').innerHTML=spec.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+document.getElementById('copyUrdu').addEventListener('click',async()=>{const m=document.getElementById('copied');try{await navigator.clipboard.writeText(document.getElementById('urdu').textContent);m.textContent='Copied';}catch(e){m.textContent='Select the text and copy it manually';}});
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
+
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,1,1000);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.minDistance=12;ctl.maxDistance=300;
+const key=new THREE.DirectionalLight(0xfff1d6,1.6);key.position.set(-30,40,60);scene.add(key);
+const gold=new THREE.MeshPhysicalMaterial({color:0xffcf70,metalness:1,roughness:0.14,clearcoat:0.3,clearcoatRoughness:0.2,envMapIntensity:2.2});
+const diamond=new THREE.MeshPhysicalMaterial({color:0xf3f6ff,metalness:1,roughness:0.015,envMapIntensity:1.6,flatShading:true,iridescence:0.5,iridescenceIOR:1.9,iridescenceThicknessRange:[200,600]});
+const greenStone=new THREE.MeshPhysicalMaterial({color:0x2fbf62,metalness:0.6,roughness:0.02,envMapIntensity:1.6,flatShading:true});
+const whiteGold=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:0.1,envMapIntensity:3.5,clearcoat:0.3});
+const studio=new THREE.Scene();studio.background=new THREE.Color(0xa8a8b2);
+[[0,8,0,10,0.2,10,6],[7,2,3,1.2,7,4,4],[-7,1,-2,1.2,6,5,4],[2,-2,7,5,4,0.3,3],[-3,3,-7,6,3,0.3,3],[5,5,-5,2,2,0.3,8],[-5,-4,5,2,1,0.3,8]].forEach(([x,y,z,w,h,d,i])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(0xffffff).multiplyScalar(i)}));m.position.set(x,y,z);m.lookAt(0,0,0);studio.add(m);});
+[[0,-8,0,12,0.3,12],[-8,0,4,0.3,5,3],[6,-3,-6,3,3,0.3]].forEach(([x,y,z,w,h,d])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:0x050507}));m.position.set(x,y,z);studio.add(m);});
+diamond.envMap=pm.fromScene(studio,0.02).texture;greenStone.envMap=diamond.envMap;
+const group=new THREE.Group();scene.add(group);
+const parts=[['stl/band_21k_yellow_hinged_engraved.stl','gold'],['stl/daisy_white_gold.stl','white'],['stl/daisy_centre_yellow_gold.stl','gold'],['stl/green_leaf_stones.stl','green']];
+const loader=new STLLoader();let left=parts.length;
+for(const [url,kind] of parts){loader.load(url,geo=>{
+  let g=geo; if(kind!=='green'){g=toCreasedNormals(geo,Math.PI/5);}else{g.computeVertexNormals();}
+  const m=new THREE.Mesh(g,kind==='white'?whiteGold:kind==='green'?greenStone:gold);
+  m.rotation.x=0; group.add(m);
+  if(--left===0){const l=document.getElementById('loading');if(l)l.remove();setView('front');}
+},undefined,()=>{document.getElementById('loading').textContent='Could not load the 3D files.';});}
+const views={front:[[62,80,85],[0,3,0]],angle:[[-62,50,30],[-22,12,0]],side:[[40,40,18],[19,16,0]],top:[[0,24,-42],[0,-19,0]]};
+let spin=false;
+function setView(v){const [p,tg]=views[v];cam.position.set(...p);ctl.target.set(...tg);ctl.update();
+ document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.id==='v-'+v||(b.id==='v-spin'&&spin)));}
+views.back=null;delete views.back;
+for(const v of Object.keys(views))document.getElementById('v-'+v).addEventListener('click',()=>setView(v));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('v-spin').addEventListener('click',e=>{spin=!spin;e.currentTarget.setAttribute('aria-pressed',spin);});
+const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+const ro=new ResizeObserver(resize);ro.observe(stage);resize();
+renderer.setAnimationLoop(()=>{if(spin&&!reduce)group.rotation.y+=0.01;ctl.update();renderer.render(scene,cam);});
+</script>
+</body></html>
